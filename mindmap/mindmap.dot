@@ -1,0 +1,90 @@
+digraph Needle {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=22, labelloc=t, nodesep=0.25, ranksep=0.9, bgcolor="white",
+         label="NEEDLE IN A HAYSTACK — Mindmap de l'enquête (sources, chemins de découverte, liens déduits)\nTrait plein = lien documenté par une source · Pointillés = lien déduit · J = entrée du journal, P = capture (annexes du rapport)"];
+  node  [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, fillcolor="#eaf2f8", color="#2c5f7c", penwidth=1.2];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#2c5f7c"];
+
+  start [label="POINT DE DÉPART\nCourriel de la cliente (S0)\nPleins fréquents, km, pneus,\nsiège, radio, stationnement", fillcolor="#17324d", fontcolor="white"];
+
+  subgraph cluster_ann { label="Annabelle Picard — cliente"; style="rounded,filled"; fillcolor="#f6f9fc"; color="#9bb3c6";
+    ann  [label="@annabelle_67 · Mastodon\nmastodon.social/@annabelle_67\nJ1–9 · P001–004"];
+    annb [label="Bus du 06/08 (médecin)\n…/117048183146518300\nJ27–28 · P099"];
+    annf [label="Plainte carburant 05/09\n…/117219442093506848\nJ6–8, J86 · P001, P103"];
+    annm [label="Bibliothèque de Mundolsheim (21/08, 30/08)\nFoire européenne (05/09)\nJ9 · P100–102"];
+    anns [label="Somnambulisme, traitement 07/08\n(info sensible)\nJ1–2, J5 · P003–004"];
+  }
+  subgraph cluster_fam { label="Famille — arbre CAPET"; style="rounded,filled"; fillcolor="#f6f9fc"; color="#9bb3c6";
+    gen  [label="Arbre Geneanet CAPET\ngw.geneanet.org/mariejeannecapet\nJ22, J60–61 · P055–058, P073"];
+    mj   [label="Marie-Jeanne Capet · Facebook\nprofile.php?id=61594172945841\nmère d'Alain · J57–62 · P059–063"];
+    alain[label="Alain Picard · @apicard1\ntraducteur, sorties, meetups\nJ35–43, J109–110 · P005–014, P090–095"];
+  }
+  subgraph cluster_cha { label="Charles Picard — fils"; style="rounded,filled"; fillcolor="#fff6e5"; color="#d9a441";
+    cha  [label="@charles_pi · Mastodon\ntrajets à vélo examinés (28/07, 03/08)\nJ67–76 · P037–038, P040–054"];
+    cv   [label="CV DoYouBuzz picard-charles\nStrasbourg, pas de permis déclaré\nJ68 · P036"];
+    git  [label="GitHub driftptr/dev-tools\ncommits 05 et 12/07, chemin nominatif\nJ80–81 · P082"];
+    share [label="Partage OneDrive repéré dans le diff\nAccès sans authentification selon l’enquêteur\nJ81–83 · P077, P081"];
+    ces [label="Formulaire incomplet\nCession prévue le 15/07 · J83 · P081"];
+    bsk  [label="Bluesky attribué à Charles\nchrlspcrd.bsky.social\nnuit 17/07, rétro 20/07, volant Citroën 03/08\nJ97–98, J113 · P066–069"];
+  }
+  subgraph cluster_chl { label="Chloé Picard"; style="rounded,filled"; fillcolor="#fff6e5"; color="#d9a441";
+    chl  [label="@chloepicard · Mastodon (créé 28/07)\n« frangin », 😎 à Camille\nJ13–16, J84–85 · P104–107"];
+    chb  [label="Bluesky attribué à Chloé\nchlpcd.bsky.social\n12/08 : deux personnes près\nd'une voiture bleue « Picasso »\nJ99 · P065"];
+  }
+  subgraph cluster_cam { label="Camille Martin — frère"; style="rounded,filled"; fillcolor="#fff6e5"; color="#d9a441";
+    cam  [label="@camille_martin_90 (Cam_90)\n#EclipseEnSolo, post modifié\nJ33–34, J44, J53 · P030–035, P074"];
+    camg [label="GitHub Cam-Code-90\nJ24, J48 · P022"];
+    caml [label="LinkedIn camille-martin-08016b425\nCV « Permis B », Mundolsheim\nJ45–47 · P023–029"];
+    camp [label="Lettre 48SI : invalidation en 2019\nPermis actuel inconnu · J82 · P077"];
+    camf [label="Facebook id=61591912180973\npublication de l’éclipse le 14/08\nsilhouette compatible C3 Picasso bleue\nJ49–52 · P015–021"];
+  }
+  subgraph cluster_jb { label="Jean-Benoît — voisin"; style="rounded,filled"; fillcolor="#fff6e5"; color="#d9a441";
+    jb   [label="@JeanBenoit (créé 21/07)\nplantes 21/07, « je note TOUT » 07/09\nJ10–11, J89, J108 · P089, P098, P103"];
+    jbf  [label="Facebook Jean-Benoît Lehmann\nblog Crayon Éclairé\nJ94, J96 · P070–072, P076"];
+    jbi  [label="Instagram @jbl.roadtrips, rapproché du voisin\nportion de véhicule bleu\nJ95 · P075, P079"];
+  }
+  subgraph cluster_fake { label="Comptes NON FIABLES (créés après les faits) — écartés"; style="rounded,filled"; fillcolor="#eeeeee"; color="#999999";
+    node [fillcolor="#f4f4f4", color="#999999"];
+    rp   [label="rpicard5 · créé 23/11/2026\n« ma cousine », piste vol\nJ7, J17, J88, J115–116 · P108–110"];
+    tm   [label="tiremarks · créé 23/11/2026\nGIF conducteur · J18, J21, J117 · P111–112"];
+    as   [label="asta56 · créé 16/11/2026\n0 post · J118 · P113"];
+    ta   [label="tatianapicard · créé 02/12/2026\n« fille d'Annabelle » · J104–105 · P088"];
+    ma   [label="marymcaly23 · créé 02/12/2026\nprêt de voiture · J102–103 · P086–087"];
+  }
+  subgraph cluster_hyp { label="Hypothèses"; style="rounded,filled"; fillcolor="#fffbe6"; color="#c9a227";
+    node [fillcolor="#fff7cc", color="#c9a227"];
+    h1 [label="H1 Charles — PROBABLE"];
+    h2 [label="H2 Camille — implication possible"];
+    h3 [label="H3 Alain — peu étayée"];
+    h4 [label="H4 Voisin — implication possible"];
+    h5 [label="H5 Somnambulisme — aucun trajet documenté"];
+    h6 [label="H6 Vol de carburant — ÉCARTÉE", fillcolor="#eeeeee", color="#999999"];
+  }
+  subgraph cluster_lead { label="Impasses et pistes futures"; style="rounded,filled"; fillcolor="#f9f9f9"; color="#bbbbbb";
+    node [fillcolor="white", color="#bbbbbb", style="rounded,filled,dashed"];
+    dead1 [label="Impasse : facesfeed (robot), comptes de mèmes\nJ111–112 · P096–097"];
+    dead2 [label="Impasse : dépôt forké de Camille\nnon retrouvé · J25"];
+    fut1  [label="Piste future : plaque / détail distinctif\nde la voiture d'Annabelle"];
+    fut2  [label="Piste future : station de radio\nvs goûts de Charles (électro, J75)"];
+  }
+  res [label="CONCLUSION\nUsage potentiellement partagé\nCharles : utilisateur principal présumé\nRôles possibles : Camille, Chloé, Jean-Benoît\nC3 Picasso bleue : lien visuel, véhicule non individualisé", fillcolor="#17324d", fontcolor="white"];
+
+  start -> ann [label="compte cité"];
+  ann -> annf [label="publication"]; ann -> annb [label="publication"]; ann -> annm [label="publications"]; ann -> anns [label="publications"];
+  ann -> alain [label="mention @apicard1"]; ann -> cam [label="partage « mon frère »"]; ann -> chl [label="réponses"]; ann -> cha [label="réponse kebab"];
+  ann -> jb [label="réponse 21/07"]; annf -> rp [label="réponse du 23/11"];
+  rp -> tm [label="réponse"]; rp -> ta [label="abonnée à rpicard5", dir=back]; rp -> ma [label="abonnée à rpicard5", dir=back]; rp -> h6 [label="seule source"];
+  alain -> as [label="liste d'abonnés", style=dotted];
+  mj -> gen [label="lien partagé"]; gen -> ann [label="filiation", style=dotted]; gen -> cha [label="fils né 2007"]; gen -> cam [label="frère né 1990"]; gen -> alain [label="fils de M-J"];
+  mj -> cam [label="seuls amis Facebook"];
+  cam -> camg [label="lien profil"]; camg -> caml [label="lien profil"]; camg -> camf [label="lien profil"];
+  camf -> cam [label="même photo recadrée", style=dotted];
+  chl -> cam [label="😎 15/08"];
+  cha -> cv [label="lien bio"]; cv -> bsk [label="pseudo proche (déduit)", style=dotted]; cha -> git [label="chemin nominatif", style=dotted];
+  chl -> chb [label="pseudo chlpcd (déduit)", style=dotted];
+  git -> share [label="lien dans le diff"]; share -> ces; share -> camp;
+  ces -> h1 [label="15/07 → trajet publié le 17/07", style=dotted];
+  camp -> h2 [label="contexte du permis", style=dotted]; bsk -> h1; cha -> h1 [label="contraste vélo / voiture", style=dotted];
+  camf -> h2; chb -> res [label="rôle possible", style=dotted]; camf -> chb [label="période de l’éclipse, voiture semblable", style=dotted];
+  alain -> h3; jb -> h4; jb -> jbf [label="signature rapportée", style=dotted]; jbf -> jbi [label="lien profil"]; anns -> h5;
+  h1 -> res; h2 -> res [style=dotted]; h4 -> res [style=dotted]; jbi -> h4 [style=dotted]; cha -> dead1 [style=dotted]; camg -> dead2 [style=dotted]; res -> fut1 [style=dotted]; res -> fut2 [style=dotted];
+}

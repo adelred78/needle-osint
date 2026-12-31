@@ -1,0 +1,17 @@
+digraph chains {
+ graph [rankdir=LR, bgcolor=white, pad=.35, nodesep=.42, ranksep=.65, splines=polyline, fontname="DejaVu Sans", label="NEEDLE  /  Chaînes de découverte\nLes étapes pointillées sont des rapprochements à corroborer", labelloc=t, fontsize=22, fontcolor="#172c40"];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12,color="#a6b8c5",fillcolor="#f4f7fa",fontcolor="#172c40",margin=".18,.13"];
+ edge [fontname="DejaVu Sans",fontsize=10,color="#62778a",fontcolor="#405b70",arrowsize=.65];
+ a [label="Annabelle / Mastodon\nJ3, 15 · P002",fillcolor="#e2edf5"]; b [label="Cam_90\nJ44, 48 · P022, P035"]; c [label="LinkedIn + Facebook\nCV / éclipse · J46, 51–53\nP019, P026"]; d [label="Historique Mastodon\nJ34, 87 · P074\nInstagram attribué · J93, P080",fillcolor="#fff2d6"];
+ e [label="Charles / Mastodon\nJ67–75 · P036, P054",fillcolor="#e2edf5"]; f [label="GitHub driftptr\nChemin nominatif\nJ80 · P082"]; g [label="Diff public de TODO.md → OneDrive\nAccès sans compte selon l’enquêteur\nJ81 · P082 (expurgée)"]; h [label="P077 : invalidation historique · J82\nP081 : cession prévue le 15/07 · J83",fillcolor="#fff2d6"];
+ i [label="Variante chrlspcrd\nSpiderFoot : saisie\nJ97 · P078",fillcolor="#e2edf5"]; j [label="Bluesky attribué à Charles\nTrajet nocturne publié le 17/07\nJ97–98 · P066–69"]; k [label="Compte attribué à Chloé\nJ99 · P065"]; l [label="Comparaison automobile\nJ52, 95–100\nModèle compatible ≠ voiture unique",fillcolor="#fff2d6"];
+ m [label="JeanBenoit / Mastodon\nSignature Crayon Éclairé\nJ89 · P001 (témoignage)",fillcolor="#e2edf5"]; n [label="Facebook rapproché\nJ94 · P076"]; o [label="Instagram + blog affichés\nJ94–96 · P070–72, P075–76, P079"]; q [label="Trajet / véhicule / clés\nnon établis · H4",fillcolor="#fff2d6"];
+ r [label="Marie-Jeanne / Facebook\nJ58–60 · P059, P062",fillcolor="#e2edf5"]; s [label="Arbre CAPET / Geneanet\nJ22, 61 · P056, P073"]; t [label="Filiation et fratrie déclarées\nJ23, 61 · P083–84"]; u [label="Chloé absente de l’arbre\nCohabitation inconnue · J65",fillcolor="#fff2d6"];
+ a->b [label="citation"]; b->c [label="liens publics"]; c->d [label="recoupement",style=dashed,color="#b28a37"];
+ e->f [label="rapprochement",style=dashed,color="#b28a37"]; f->g [label="diff"]; g->h [label="collecte rapportée",style=dashed,color="#b28a37"];
+ i->j [label="découverte rapportée",style=dashed,color="#b28a37"]; j->k [label="abonnements rapportés",style=dashed,color="#b28a37"]; k->l [label="ressemblance",style=dashed,color="#b28a37"];
+ m->n [label="signature commune",style=dashed,color="#b28a37"]; n->o [label="liens visibles"]; o->q [style=dashed,color="#b28a37"];
+ r->s [label="lien partagé"]; s->t [label="lecture"]; t->u [label="limite",style=dashed,color="#b28a37"];
+ {rank=same;a;e;i;m;r} {rank=same;b;f;j;n;s} {rank=same;c;g;k;o;t} {rank=same;d;h;l;q;u}
+ a->e->i->m->r [style=invis]; b->f->j->n->s [style=invis]; c->g->k->o->t [style=invis]; d->h->l->q->u [style=invis];
+}
